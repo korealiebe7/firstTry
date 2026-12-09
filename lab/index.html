@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Motion Notes — 16가지 움직임의 기록</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Motion Notes 영상 아카이브 홈"><span class="brand-mark" aria-hidden="true">m<span>↗</span></span>motion notes<span class="edition">/ VOL. 01</span></a>
+    <span class="header-note"><span class="status-dot"></span> A small library of movement</span>
+    <a class="source-link" href="#collection">컬렉션 둘러보기 <span aria-hidden="true">↘</span></a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">THE MOTION COLLECTION <span>—</span> HTML · CSS · JS</p>
+        <h1 id="page-title">작은 움직임,<br>다른 <span class="serif">느낌.</span><span class="title-dot">●</span></h1>
+        <p class="intro-copy">사라지고, 튀어 오르고, 부드럽게 흐르는.<br>인터페이스에 표정을 더하는 16가지 모션을 살펴보세요.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true"><div class="orbit-line"></div><div class="art-square"></div><div class="art-disc"></div><div class="art-small"></div><span class="art-caption">A STUDY IN MOTION ↗</span></div>
+    </section>
+    <section id="collection" aria-label="모션 컬렉션">
+      <div class="collection-bar">
+        <div class="filters" role="group" aria-label="모션 카테고리">
+          <button class="filter active" data-filter="all" aria-pressed="true">전체 <span>16</span></button>
+          <button class="filter" data-filter="entrance" aria-pressed="false">등장</button>
+          <button class="filter" data-filter="emphasis" aria-pressed="false">강조</button>
+          <button class="filter" data-filter="transform" aria-pressed="false">변형</button>
+          <button class="filter" data-filter="loading" aria-pressed="false">로딩</button>
+        </div>
+        <div class="playback">
+          <label for="speed">재생 속도</label>
+          <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+          <span class="control-divider"></span>
+          <button id="toggle-play" class="plain-button" aria-pressed="false">Ⅱ <span>전체 일시정지</span></button>
+        </div>
+      </div>
+      <div class="collection-info"><p><span id="result-count">16</span> MOTION EXPERIMENTS</p><span>움직임을 관찰하고, 코드를 가져가세요.</span></div>
+      <div id="motion-grid" class="motion-grid"></div>
+      <p id="live-status" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+    <aside class="closing-note"><span class="note-symbol" aria-hidden="true">✳</span><p>좋은 모션은 작은 디테일에서 시작됩니다.<br><span>마음에 드는 움직임을 골라, 나만의 인터페이스에 더해보세요.</span></p><span class="note-tag">MADE TO BE EXPLORED</span></aside>
+  </main>
+  <footer><span>motion notes <span class="muted">© 2026</span></span><span>16 motions. Endless possibilities. <span aria-hidden="true">↗</span></span></footer>
+  <dialog id="code-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="dialog-title"></h2></div><button id="close-dialog" class="icon-button" aria-label="코드 창 닫기">×</button></div>
+    <p id="dialog-description"></p>
+    <div class="code-toolbar"><div role="tablist" aria-label="코드 언어"><button id="tab-html" role="tab" aria-controls="code-panel" aria-selected="true" data-lang="html">HTML</button><button id="tab-css" role="tab" aria-controls="code-panel" aria-selected="false" tabindex="-1" data-lang="css">CSS</button><button id="tab-js" role="tab" aria-controls="code-panel" aria-selected="false" tabindex="-1" data-lang="js">JS</button></div><button id="copy-code" class="plain-button">코드 복사 ↗</button></div>
+    <pre id="code-panel" role="tabpanel" aria-labelledby="tab-html" tabindex="0"><code id="code-content"></code></pre>
+    <p class="dialog-hint">세 탭의 코드를 함께 사용하세요. 외부 라이브러리 없이 동작합니다.</p>
+    <p id="copy-status" role="status" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>
